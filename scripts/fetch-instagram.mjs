@@ -7,7 +7,10 @@ import { mkdir, readdir, rm, writeFile, access } from 'node:fs/promises';
 
 const TOKEN = process.env.IG_TOKEN;
 const LIMIT = 12;
-const API = 'https://graph.instagram.com';
+// Login unificado (token de usuário do sistema): defina IG_USER_ID e o host é graph.facebook.com.
+// Login do Instagram (token de 60 dias): deixe IG_USER_ID vazio e o host é graph.instagram.com.
+const IG_USER_ID = process.env.IG_USER_ID;
+const API = IG_USER_ID ? 'https://graph.facebook.com' : 'https://graph.instagram.com';
 const IMG_DIR = 'instagram-img';
 
 if (!TOKEN) {
@@ -28,18 +31,20 @@ async function getJson(url) {
 const exists = (p) => access(p).then(() => true, () => false);
 
 // 1) Tenta renovar o token (vale +60 dias). Se falhar, segue com o token atual.
-try {
-  const r = await getJson(`${API}/refresh_access_token?grant_type=ig_refresh_token&access_token=${TOKEN}`);
-  console.log(`Token renovado. Validade informada: ${Math.round(r.expires_in / 86400)} dias.`);
-} catch (e) {
-  console.warn(`Aviso: não foi possível renovar o token agora (${e.message}).`);
+if (!IG_USER_ID) {
+  try {
+    const r = await getJson(`${API}/refresh_access_token?grant_type=ig_refresh_token&access_token=${TOKEN}`);
+    console.log(`Token renovado. Validade informada: ${Math.round(r.expires_in / 86400)} dias.`);
+  } catch (e) {
+    console.warn(`Aviso: não foi possível renovar o token agora (${e.message}).`);
+  }
 }
 
 // 2) Busca os posts
 const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,username';
 let media;
 try {
-  media = await getJson(`${API}/v26.0/me/media?fields=${fields}&limit=${LIMIT}&access_token=${TOKEN}`);
+  media = await getJson(`${API}/v26.0/${IG_USER_ID || 'me'}/media?fields=${fields}&limit=${LIMIT}&access_token=${TOKEN}`);
 } catch (e) {
   console.error(`Erro ao buscar posts: ${e.message}`);
   console.error('Se o token expirou, gere outro no painel da Meta e atualize o segredo IG_TOKEN.');
