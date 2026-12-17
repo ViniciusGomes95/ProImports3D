@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pro Imports 3D | Início</title>
-  
+  <meta name="description" content="Filamentos Masterprint e peças impressas em 3D sob encomenda. Veja os últimos lançamentos direto do nosso Instagram.">
+
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
       --bg-body: #f8fafc;
@@ -96,11 +97,11 @@
 
     .nav-logo img { height: 42px; width: auto; display: block; }
 
-    .header-right { 
-      display: flex; 
-      align-items: center; 
+    .header-right {
+      display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 1.5rem; 
+      gap: 1.5rem;
       flex-wrap: wrap;
       width: 100%;
     }
@@ -150,25 +151,68 @@
     }
     .search-item-empty { padding: 0.85rem; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
 
-    /* CONTEÚDO FLUIDO */
-    .container {
-      width: 100%; padding: 4rem 2.5rem;
-      text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    /* CONTEÚDO DA PÁGINA INICIAL */
+    main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2.5rem; }
+
+    .hero { text-align: center; padding: 4rem 0 3rem; }
+    .hero h1 { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 1rem; }
+    .hero .subtitle { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 1.6; }
+    .hero-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.75rem 1.6rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; color: var(--text-main); background: #ffffff;
+      border: 2px solid var(--text-main); transition: all 0.25s ease; cursor: pointer;
     }
-    .logo-container { margin-bottom: 2rem; }
-    .logo-img { max-width: 280px; width: 100%; height: auto; display: block; margin: 0 auto; object-fit: contain; }
+    .btn:hover { background: var(--text-main); color: #ffffff; }
+    .btn.primary { background: var(--accent-cyan); border-color: var(--accent-cyan); color: #ffffff; }
+    .btn.primary:hover { background: #0369a1; border-color: #0369a1; }
+    .btn.whats { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+    .btn.whats:hover { background: #128a3e; border-color: #128a3e; }
 
-    .construction-loader { display: flex; gap: 1.5rem; align-items: center; justify-content: center; margin-bottom: 2rem; }
-    .gear { font-size: 2.5rem; animation: spinGear 4s linear infinite; }
-    .gear-reverse { font-size: 2rem; animation: spinGearRev 3s linear infinite; }
-    .printer-icon { font-size: 3rem; animation: pulsePrinter 1.5s ease-in-out infinite alternate; }
+    .cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; padding-bottom: 4rem; }
+    .cat {
+      background: #ffffff; border: 1px solid var(--border-color); border-radius: 16px;
+      padding: 1.75rem; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; gap: 0.4rem; transition: all 0.25s ease;
+    }
+    .cat:hover { border-color: var(--accent-cyan); transform: translateY(-2px); box-shadow: 0 10px 25px -8px rgba(2, 132, 199, 0.25); }
+    .cat h2 { font-size: 1.4rem; font-weight: 800; }
+    .cat p { color: var(--text-muted); line-height: 1.5; }
+    .cat span { margin-top: 0.6rem; font-weight: 700; color: var(--accent-cyan); }
 
-    @keyframes spinGear { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    @keyframes spinGearRev { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
-    @keyframes pulsePrinter { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+    .insta-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .insta-head h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.01em; }
+    .insta-head p { color: var(--text-muted); margin-top: 0.25rem; font-size: 0.95rem; }
 
-    h1 { font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; letter-spacing: -0.02em; }
-    .subtitle { font-size: 1.15rem; color: var(--text-muted); max-width: 550px; margin: 0 auto; line-height: 1.6; }
+    .feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.25rem; }
+    .post {
+      background: #ffffff; border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden;
+      text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: all 0.25s ease;
+    }
+    .post:hover { border-color: var(--accent-orange); transform: translateY(-2px); box-shadow: 0 10px 25px -8px rgba(249, 115, 22, 0.25); }
+    .thumb { position: relative; aspect-ratio: 1 / 1; background: #eef2f7; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute; top: 10px; right: 10px; background: rgba(15, 23, 42, 0.82); color: #ffffff;
+      font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px;
+    }
+    .post .txt { padding: 0.9rem 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .post .cap { font-size: 0.9rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .post time { font-size: 0.78rem; color: var(--text-muted); }
+    .empty {
+      grid-column: 1 / -1; background: #ffffff; border: 1px dashed var(--border-color); border-radius: 16px;
+      padding: 2.5rem 1.5rem; text-align: center; color: var(--text-muted); line-height: 1.6;
+    }
+    .skeleton {
+      aspect-ratio: 1 / 1.25; border-radius: 16px;
+      background: linear-gradient(90deg, #eef2f7, #f8fafc, #eef2f7); background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    :focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
 
     /* MASCOTE MAIOR E DESTAQUE SEM FUNDO */
     .avatar-widget {
@@ -233,8 +277,9 @@
 
     footer {
       background: #ffffff; border-top: 1px solid var(--border-color);
-      padding: 2rem 2.5rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; margin-top: auto;
+      padding: 2rem 2.5rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; margin-top: 4rem;
     }
+    footer a { color: var(--accent-cyan); font-weight: 600; text-decoration: none; }
 
     @media (max-width: 768px) {
       .header-container { padding: 0.8rem 1rem; gap: 0.6rem; }
@@ -244,9 +289,19 @@
       .search-input:focus { width: 100%; }
       nav { gap: 0.4rem; justify-content: center; width: 100%; }
       nav a { font-size: 0.85rem; padding: 0.3rem 0.4rem; }
-      h1 { font-size: 2rem; }
+      main { padding: 0 1.25rem; }
+      .hero { padding: 2.5rem 0 2rem; }
+      .hero h1 { font-size: 2rem; }
+      .cats { grid-template-columns: 1fr; }
+      .feed { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+      .insta-head h2 { font-size: 1.5rem; }
       .avatar-widget { width: 110px; height: 110px; bottom: 12px; right: 12px; }
       .avatar-tooltip { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .funko-walker, .skeleton { animation: none; }
+      * { transition: none !important; }
     }
   </style>
 </head>
@@ -290,40 +345,138 @@
     <div class="header-track"></div>
   </header>
 
-  <div class="container">
-    <div class="logo-container">
-      <img src="logosemfundo.png" alt="Pro Imports 3D Logo" class="logo-img">
-    </div>
+  <main>
+    <section class="hero">
+      <h1>Filamentos e peças impressas em 3D</h1>
+      <p class="subtitle">
+        Filamentos Masterprint em várias cores e materiais, e peças personalizadas feitas na nossa própria produção. Veja abaixo o que postamos por último.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="filamentos.html">Ver filamentos</a>
+        <a class="btn" href="impressoes.html">Ver impressões 3D</a>
+        <a class="btn whats" target="_blank" rel="noopener"
+           href="https://wa.me/5511967761900?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Pro%20Imports%203D%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento!">Pedir orçamento no WhatsApp</a>
+      </div>
+    </section>
 
-    <div class="construction-loader">
-      <span class="gear-reverse">⚙️</span>
-      <span class="printer-icon">🖨️</span>
-      <span class="gear">⚙️</span>
-    </div>
+    <section class="cats" aria-label="Categorias">
+      <a class="cat" href="filamentos.html">
+        <h2>Filamentos</h2>
+        <p>PLA, PETG, ABS, TPU e ASA da Masterprint, em 1,75 mm e rolos de 1 kg.</p>
+        <span>Abrir catálogo</span>
+      </a>
+      <a class="cat" href="impressoes.html">
+        <h2>Impressões 3D</h2>
+        <p>Chaveiros, estatuetas, cortadores de massa e peças sob encomenda.</p>
+        <span>Ver projetos</span>
+      </a>
+    </section>
 
-    <h1>Site em Construção</h1>
-    <p class="subtitle">
-      Estamos estruturando uma plataforma completa para trazer o melhor em filamentos e impressões 3D. Em breve novidades por aqui!
-    </p>
-  </div>
+    <section id="instagram" aria-labelledby="instaTitulo">
+      <div class="insta-head">
+        <div>
+          <h2 id="instaTitulo">Últimos posts no Instagram</h2>
+          <p id="instaInfo">Carregando posts…</p>
+        </div>
+        <a class="btn" href="https://www.instagram.com/pro_imports_3d/" target="_blank" rel="noopener">Seguir @pro_imports_3d</a>
+      </div>
+      <div class="feed" id="feed" aria-live="polite">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+  </main>
 
   <!-- MASCOTE INTERATIVO DA PRO IMPORTS 3D -->
-  <a href="https://wa.me/5511967761900?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Pro%20Imports%203D%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento!" 
-     target="_blank" 
-     class="avatar-widget" 
+  <a href="https://wa.me/5511967761900?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Pro%20Imports%203D%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento!"
+     target="_blank"
+     class="avatar-widget"
      id="mascotLink"
      title="Fale conosco no WhatsApp!">
-     
+
     <div class="avatar-tooltip">Fale comigo no WhatsApp! 💬</div>
-    
+
     <img id="mascotImg" src="mascote/olhos-abertos.png" alt="Mascote Pro Imports 3D">
   </a>
 
   <footer>
-    <p>&copy; 2026 Pro Imports 3D. Todos os direitos reservados.</p>
+    <p>&copy; 2026 Pro Imports 3D. Todos os direitos reservados. &middot; <a href="https://www.instagram.com/pro_imports_3d/" target="_blank" rel="noopener">@pro_imports_3d</a></p>
   </footer>
 
   <script src="search.js"></script>
+
+  <!-- FEED DO INSTAGRAM (lê o instagram.json atualizado pelo GitHub Actions) -->
+  <script>
+    (function () {
+      var MAX_POSTS = 12;
+      var feed = document.getElementById('feed');
+      var info = document.getElementById('instaInfo');
+
+      function vazio(msg) {
+        feed.textContent = '';
+        var d = document.createElement('div');
+        d.className = 'empty';
+        d.textContent = msg;
+        feed.appendChild(d);
+        info.textContent = '';
+      }
+
+      function card(p) {
+        var a = document.createElement('a');
+        a.className = 'post';
+        a.href = p.permalink;
+        a.target = '_blank';
+        a.rel = 'noopener';
+
+        var t = document.createElement('div');
+        t.className = 'thumb';
+        var img = document.createElement('img');
+        img.src = p.image;
+        img.loading = 'lazy';
+        img.alt = p.caption ? p.caption.slice(0, 100) : 'Post da Pro Imports 3D no Instagram';
+        t.appendChild(img);
+        if (p.type === 'VIDEO' || p.type === 'CAROUSEL_ALBUM') {
+          var b = document.createElement('span');
+          b.className = 'badge';
+          b.textContent = p.type === 'VIDEO' ? 'Vídeo' : 'Vários';
+          t.appendChild(b);
+        }
+        a.appendChild(t);
+
+        var box = document.createElement('div');
+        box.className = 'txt';
+        var cap = document.createElement('p');
+        cap.className = 'cap';
+        cap.textContent = p.caption || 'Ver no Instagram';
+        box.appendChild(cap);
+        if (p.timestamp) {
+          var tm = document.createElement('time');
+          tm.dateTime = p.timestamp;
+          tm.textContent = new Date(p.timestamp).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+          box.appendChild(tm);
+        }
+        a.appendChild(box);
+        return a;
+      }
+
+      fetch('instagram.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) {
+          var posts = (data.posts || []).slice(0, MAX_POSTS);
+          if (!posts.length) {
+            vazio('Os posts do Instagram aparecem aqui assim que a primeira atualização automática rodar. Enquanto isso, acompanhe pelo nosso perfil.');
+            return;
+          }
+          feed.textContent = '';
+          posts.forEach(function (p) { feed.appendChild(card(p)); });
+          info.textContent = data.updated
+            ? 'Atualizado em ' + new Date(data.updated).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
+            : '';
+        })
+        .catch(function () {
+          vazio('Não foi possível carregar os posts agora. Veja as novidades direto no nosso Instagram.');
+        });
+    })();
+  </script>
 
   <!-- SCRIPT DE ANIMAÇÃO DA PISCADA DO MASCOTE -->
   <script>
@@ -350,15 +503,15 @@
       if (isHovered) return;
 
       mascotImg.src = imgMeio;
-      
+
       setTimeout(() => {
         if (isHovered) return;
         mascotImg.src = imgFechados;
-        
+
         setTimeout(() => {
           if (isHovered) return;
           mascotImg.src = imgMeio;
-          
+
           setTimeout(() => {
             if (isHovered) return;
             mascotImg.src = imgAbertos;
